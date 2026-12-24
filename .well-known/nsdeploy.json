@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "remote_really",
+      "front_man": "remote_really_guide",
+      "aliases": [
+        "remote_really",
+        "remote_really_guide"
+      ],
+      "url": "remote_really"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

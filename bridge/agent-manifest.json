@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "remote_really"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

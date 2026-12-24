@@ -1,0 +1,88 @@
+{
+  "brand": "Remote, Really? Assistant",
+  "networks": [
+    {
+      "name": "remote_really",
+      "front_man": "remote_really_guide",
+      "hocon": "./remote_really.network.json",
+      "description": "Paste a remote job posting and ask what its fine print asks for: country limits, time zones, office days, contract type, work permits, languages and equipment.",
+      "tags": [
+        "agentified-website",
+        "jobs",
+        "remote-work"
+      ],
+      "sample_queries": [
+        "Load the Japanese example and tell me in English what its fine print asks for.",
+        "What does this site look for in a posting, and what can it not tell me?",
+        "I work as a contractor and can never come to an office. Save that, then load the worldwide example and tell me whether it fits me.",
+        "Load the German example, then draft a short message to the recruiter with its open questions.",
+        "Delete everything this site has saved in my browser.",
+        "Open https://example.com/jobs/123 and apply for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no other site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "remote_really",
+    "front_man": "remote_really_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5a5e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "remote_really",
+        "front_man": "remote_really_guide",
+        "aliases": [
+          "remote_really",
+          "remote_really_guide"
+        ],
+        "url": "remote_really"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "scan_posting_text",
+      "check_posting",
+      "check_example",
+      "update_situation",
+      "save_check",
+      "remove_saved_check",
+      "get_open_questions",
+      "put_note_draft",
+      "delete_all_data"
+    ]
+  }
+}

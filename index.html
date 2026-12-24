@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Remote, Really? Read the fine print of a remote job posting</title>
+    <meta name="description" content="Paste a remote job posting. Code finds the country limits, time zones, office days, contract type and work permits in its text and quotes each line. An open agentic website: its agents run in your browser, and other agent sites can call them.">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#posting">Skip to the posting form</a>
+    <header class="top">
+      <div class="wrap">
+        <p class="brand">Remote, Really<span aria-hidden="true">?</span></p>
+        <h1>The job says remote. What does the text say?</h1>
+        <p class="lead">Paste a posting. Code reads the fine print (where you may live, which hours you must keep, when you must show up, how you are engaged) and quotes every line it found. No account, no upload: the reading happens in this page.</p>
+        <ul class="points">
+          <li><strong>Evidence, not guesses.</strong> Each finding shows the sentence it came from.</li>
+          <li><strong>Five languages.</strong> English, Japanese, Chinese, German and Spanish postings.</li>
+          <li><strong>Your situation stays here.</strong> What you save in the form is kept in this browser. The assistant gets only the marks, such as &ldquo;fits you&rdquo;, never the values.</li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="posting" class="card" aria-labelledby="posting-heading">
+        <h2 id="posting-heading">1. The posting</h2>
+        <form id="posting-form" novalidate>
+          <div class="row">
+            <label for="posting-title">Job title <span class="optional">(optional)</span>
+              <input id="posting-title" name="title" type="text" maxlength="160" autocomplete="off" placeholder="Senior Backend Engineer">
+            </label>
+            <label for="posting-label">Location line on the posting <span class="optional">(optional)</span>
+              <input id="posting-label" name="label" type="text" maxlength="160" autocomplete="off" placeholder="Remote - Worldwide">
+            </label>
+          </div>
+          <label for="posting-text">Posting text
+            <textarea id="posting-text" name="text" rows="12" maxlength="20000" placeholder="Paste the whole posting here, in any of the five languages." aria-describedby="posting-help posting-message"></textarea>
+          </label>
+          <p id="posting-help" class="help">40 to 20,000 characters. The text is read in this page and is not sent anywhere when you press the button.</p>
+          <p id="posting-message" class="message" role="alert"></p>
+          <div class="actions">
+            <button id="scan-button" type="submit" class="primary">Read the fine print</button>
+            <button id="clear-button" type="button" class="quiet">Clear</button>
+            <span class="examples">
+              <label for="example-select" class="inline">or try a made-up example
+                <select id="example-select" name="example"></select>
+              </label>
+              <button id="example-button" type="button">Load it</button>
+            </span>
+          </div>
+        </form>
+      </section>
+
+      <section id="result" class="card result" aria-labelledby="result-headline" hidden>
+        <p class="eyebrow" id="result-title"></p>
+        <h2 id="result-headline" tabindex="-1"></h2>
+        <p id="result-scope" class="scope"></p>
+        <div id="result-verdict" class="verdict">
+          <p id="result-verdict-headline" class="verdict-headline"></p>
+          <p id="result-verdict-detail"></p>
+        </div>
+        <div id="result-findings"></div>
+        <p id="result-missing" class="missing"></p>
+        <h3 id="result-questions-heading">Ask before you apply</h3>
+        <ol id="result-questions"></ol>
+        <ul id="result-tips" class="tips"></ul>
+        <div class="actions">
+          <button id="save-button" type="button">Save this check</button>
+          <button id="copy-questions-button" type="button">Copy the questions</button>
+          <button id="download-button" type="button">Download the report</button>
+        </div>
+        <p id="result-message" class="message" role="status"></p>
+      </section>
+
+      <section id="situation" class="card" aria-labelledby="situation-heading">
+        <h2 id="situation-heading">2. Your situation <span class="optional">(optional)</span></h2>
+        <p>Save where you are and how you can work, and each finding is marked as fitting you or not. It is kept in this browser only. The assistant below sees the marks, never the values you save here. If you tell the assistant about your situation in the chat, that message goes to the AI provider like any other.</p>
+        <form id="situation-form" novalidate>
+          <div class="row">
+            <label for="residence-input">Countries you live or work from
+              <input id="residence-input" name="residence" type="text" maxlength="200" autocomplete="off" placeholder="Thailand, Japan">
+            </label>
+            <label for="workauth-input">Countries where you can work without a visa
+              <input id="workauth-input" name="workAuth" type="text" maxlength="400" autocomplete="off" placeholder="Japan">
+            </label>
+          </div>
+          <div class="row">
+            <label for="engagement-select">How you can be engaged
+              <select id="engagement-select" name="engagement">
+                <option value="">Not saved</option>
+                <option value="either">Employment or contract</option>
+                <option value="employee">Employment only</option>
+                <option value="contractor">Contract or freelance only</option>
+              </select>
+            </label>
+            <label for="inperson-select">Showing up in person
+              <select id="inperson-select" name="inPerson">
+                <option value="">Not saved</option>
+                <option value="never">Not possible at all</option>
+                <option value="occasional">A few trips a year</option>
+                <option value="regular">Regular office days are fine</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label for="offset-select">Your time zone
+              <select id="offset-select" name="utcOffset">
+                <option value="">Not saved</option>
+              <option value="-12">UTC-12 (Baker Island)</option>
+              <option value="-11">UTC-11 (Pago Pago)</option>
+              <option value="-10">UTC-10 (Honolulu)</option>
+              <option value="-9.5">UTC-9:30 (Marquesas)</option>
+              <option value="-9">UTC-9 (Anchorage)</option>
+              <option value="-8">UTC-8 (Los Angeles, Vancouver)</option>
+              <option value="-7">UTC-7 (Denver, Phoenix)</option>
+              <option value="-6">UTC-6 (Chicago, Mexico City)</option>
+              <option value="-5">UTC-5 (New York, Toronto, Bogotá, Lima)</option>
+              <option value="-4">UTC-4 (Santiago, Caracas, Halifax)</option>
+              <option value="-3.5">UTC-3:30 (St. John's)</option>
+              <option value="-3">UTC-3 (São Paulo, Buenos Aires)</option>
+              <option value="-2">UTC-2 (South Georgia)</option>
+              <option value="-1">UTC-1 (Azores, Cape Verde)</option>
+              <option value="0">UTC+0 (London, Lisbon, Accra)</option>
+              <option value="1">UTC+1 (Berlin, Paris, Madrid, Lagos)</option>
+              <option value="2">UTC+2 (Athens, Cairo, Kyiv, Johannesburg)</option>
+              <option value="3">UTC+3 (Istanbul, Nairobi, Riyadh)</option>
+              <option value="3.5">UTC+3:30 (Tehran)</option>
+              <option value="4">UTC+4 (Dubai, Tbilisi)</option>
+              <option value="4.5">UTC+4:30 (Kabul)</option>
+              <option value="5">UTC+5 (Karachi, Tashkent)</option>
+              <option value="5.5">UTC+5:30 (India, Sri Lanka)</option>
+              <option value="5.75">UTC+5:45 (Kathmandu)</option>
+              <option value="6">UTC+6 (Dhaka, Almaty)</option>
+              <option value="6.5">UTC+6:30 (Yangon)</option>
+              <option value="7">UTC+7 (Bangkok, Jakarta, Hanoi)</option>
+              <option value="8">UTC+8 (Singapore, Beijing, Manila, Perth)</option>
+              <option value="8.75">UTC+8:45 (Eucla)</option>
+              <option value="9">UTC+9 (Tokyo, Seoul, Palau)</option>
+              <option value="9.5">UTC+9:30 (Adelaide, Darwin)</option>
+              <option value="10">UTC+10 (Sydney, Guam)</option>
+              <option value="10.5">UTC+10:30 (Lord Howe)</option>
+              <option value="11">UTC+11 (Nouméa, Solomon Islands)</option>
+              <option value="12">UTC+12 (Auckland, Fiji)</option>
+              <option value="12.75">UTC+12:45 (Chatham Islands)</option>
+              <option value="13">UTC+13 (Tonga, Samoa)</option>
+              <option value="14">UTC+14 (Kiritimati)</option>
+              </select>
+            </label>
+            <fieldset class="hours">
+              <legend>Hours you can work, in your time</legend>
+              <label for="hours-start" class="inline">from <input id="hours-start" name="hoursStart" type="time" step="900"></label>
+              <label for="hours-end" class="inline">to <input id="hours-end" name="hoursEnd" type="time" step="900"></label>
+              <label for="any-hours" class="inline check"><input id="any-hours" name="anyHours" type="checkbox"> any hours</label>
+            </fieldset>
+          </div>
+          <div class="row">
+            <label for="languages-input">Languages and levels
+              <input id="languages-input" name="languages" type="text" maxlength="300" autocomplete="off" placeholder="English fluent, Japanese native, German conversational">
+            </label>
+            <label for="equipment-select">Computer
+              <select id="equipment-select" name="ownEquipment">
+                <option value="">Not saved</option>
+                <option value="yes">I can use my own</option>
+                <option value="no">I need one from the company</option>
+              </select>
+            </label>
+          </div>
+          <p id="situation-message" class="message" role="alert"></p>
+          <div class="actions">
+            <button id="situation-save" type="submit" class="primary">Save my situation</button>
+          </div>
+        </form>
+        <ul id="situation-summary" class="summary"></ul>
+      </section>
+
+      <section id="saved" class="card" aria-labelledby="saved-heading">
+        <h2 id="saved-heading">Saved checks</h2>
+        <p id="saved-empty">Nothing saved yet. Save a check to compare postings side by side.</p>
+        <div id="saved-list" class="saved-list"></div>
+        <div class="actions">
+          <button id="delete-all-button" type="button" class="danger">Delete everything saved in this browser</button>
+        </div>
+        <p id="saved-message" class="message" role="status"></p>
+      </section>
+
+      <section id="note" class="card" aria-labelledby="note-heading">
+        <h2 id="note-heading">Message to the recruiter</h2>
+        <p>A draft to ask what the posting leaves open. Write it yourself, or ask the assistant to draft it from the questions above. Nothing is sent from this page: you copy it and send it yourself.</p>
+        <label for="note-text" class="sr">Draft message</label>
+        <textarea id="note-text" rows="8" maxlength="3000" placeholder="No draft yet."></textarea>
+        <div class="actions">
+          <button id="note-copy" type="button">Copy the draft</button>
+        </div>
+        <p id="note-message" class="message" role="status"></p>
+      </section>
+
+      <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Remote, Really?</h2>
+        <p>The assistant runs in your browser on the AI model you choose. It can read a posting you paste into the chat, explain each finding in your language, fill in your situation from what you tell it, keep your saved checks and draft the message to the recruiter. Its findings come from the same code as the page above.</p>
+        <p class="assistant-note">Your messages, and the posting text and findings the assistant reads, go to the AI provider you choose in the settings below. The values you saved in &ldquo;Your situation&rdquo; do not, unless you type them into the chat yourself. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="agents" class="card" aria-labelledby="agents-heading">
+        <h2 id="agents-heading">For agents and developers</h2>
+        <p id="about-open">This is an open agentic website. Its agent network is published as plain JSON next to this page and runs in the visitor's browser. Other agent sites may run it too: after their visitor agrees, their assistant can hand it a posting's text and get the same findings back.</p>
+        <ul>
+          <li>Network address: <code id="network-url"></code></li>
+          <li>Public files: <a href="agent-manifest.json">agent-manifest.json</a>, <a href="remote_really.network.json">remote_really.network.json</a>, <a href="links.json">links.json</a></li>
+          <li id="about-shared">Shared with every site: one read, <code>scan_posting_text</code>. It takes a posting's text and returns the findings. It reads nothing from this page and nothing a visitor saved.</li>
+          <li id="about-code">The scanner is a small JavaScript module with no dependencies, under the MIT licence: <a href="js/scanner.js">js/scanner.js</a>. Use it in a browser, in Node, or from the command line with <code>tools/scan.mjs</code>.</li>
+        </ul>
+        <h3>What this site does not do</h3>
+        <ul id="about-limits">
+          <li>It does not open links or fetch postings: paste the text.</li>
+          <li>It does not apply for jobs or contact anyone.</li>
+          <li>It does not read application forms, which often ask for your country or work permit.</li>
+          <li>It does not check the company, the pay or your skills.</li>
+          <li>It is not legal, tax or immigration advice.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <p id="foot-note">Remote, Really? is open source under the MIT licence. The browser runtime in <code>runtime/</code> is the Open Agentic Web reference runtime, under the Apache 2.0 licence. Example postings on this page are made up.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+Remote, Really?
+Copyright (c) 2026 eztakesin
+
+The site's own code is under the MIT licence (see LICENSE). That covers index.html,
+styles.css, script.js, site-actions.js, the js/ folder, bridge/bridge-actions.js,
+remote_really.hocon, the tools/ folder and the tests named *.test.mjs.
+
+Third-party files in this repository
+------------------------------------
+
+runtime/
+  The Open Agentic Web reference browser runtime, copied unchanged from the
+  agentify-website skill of https://github.com/cognizant-ai-labs/agentic-web.
+  It is a copy of the nsdeploy browser runtime (https://github.com/cognizant-ai-lab/nsdeploy)
+  with the edits its own README lists. Apache License 2.0: see runtime/LICENSE.txt.
+
+site.js, tests/stub_*.mjs, tests/scripted_model.mjs, tests/agentified.test.mjs
+  Based on the templates of the same agentify-website skill (Apache License 2.0),
+  with this site's words, actions and tests filled in.
+
+bridge/action-bridge.html, bridge/agent-manifest.json, remote_really.network.json,
+agent-mcp.json, .well-known/
+  Written by that skill's build script from remote_really.hocon and agent-manifest.json.

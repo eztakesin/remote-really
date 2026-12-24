@@ -1,0 +1,16 @@
+# Headers for Netlify, Cloudflare Pages and compatible hosts. GitHub Pages ignores this
+# file and already sends Access-Control-Allow-Origin: * for every file.
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/remote_really.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
